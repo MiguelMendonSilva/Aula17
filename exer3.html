@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Local com JSON e Grid</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 300px; 
+            grid-auto-rows: 70px; 
+            gap: 15px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+
+        .card-destaque {
+            grid-row: 2 / 4; 
+            background-color: #d1e7dd; 
+            border: 2px solid #0f5132;
+            color: #0f5132;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Perfil do Usuário</h2>
+    
+    <div class="grid-container"></div>
+
+    <script>
+
+        const usuario = {
+            "nome": "Maria", 
+            "cargo": "Desenvolvedora", 
+            "nivel": "Pleno"
+        };
+
+        const container = document.querySelector('.grid-container');
+
+
+        for (let chave in usuario) {
+            
+
+            const card = document.createElement('div');
+            card.classList.add('card');
+            
+
+            const chaveFormatada = chave.charAt(0).toUpperCase() + chave.slice(1);
+            
+
+            card.innerHTML = `<strong>${chaveFormatada}:</strong>&nbsp;${usuario[chave]}`;
+
+
+            if (chave === 'cargo') {
+                card.classList.add('card-destaque');
+            }
+
+
+            container.appendChild(card);
+        }
+    </script>
+</body>
+</html>

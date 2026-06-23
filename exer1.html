@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria de Produtos</title>
+    
+    <style>
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .galeria {
+            display: grid;
+            width: 100%; 
+            grid-template-columns: auto 200px 100px; 
+            gap: 20px; 
+            padding: 20px; 
+            box-sizing: border-box; /
+        }
+
+        .produto {
+            background-color: #f4f4f9;
+            border: 1px solid #ccc;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="galeria"></div>
+
+    <script>
+        const $produtos = ['Teclado', 'Mouse', 'Monitor', 'Fone', 'Gabinete'];
+        
+        
+        const galeria = document.querySelector('.galeria');
+
+        
+        for (let i = 0; i < $produtos.length; i++) {
+            
+            if ($produtos[i] === 'Fone') {
+                continue;
+            }
+
+            
+            const divProduto = document.createElement('div');
+            divProduto.classList.add('produto'); 
+            divProduto.textContent = $produtos[i]; 
+
+            
+            galeria.appendChild(divProduto);
+        }
+    </script>
+</body>
+</html>
